@@ -1,0 +1,10 @@
+*.o
+*.out
+lex.yy.c
+y.tab.c
+y.tab.h
+lexer
+parser
+tac_generator
+*.swp
+.DS_Store
