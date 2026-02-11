@@ -1,0 +1,161 @@
+// ============================================
+// Sample test program
+// ============================================
+
+// ---------- Variable Declarations ----------
+int i;
+double d;
+bool flag;
+string msg;
+arr NewArray(5, int);
+
+// ---------- Function Declarations ----------
+int square(int n) {
+    return n * n;
+}
+
+double mixCalc(int a, double b, bool useAdd) {
+    double res;
+    if (useAdd) {
+        res = a + b;
+    } else {
+        res = a - b;
+    }
+    return res;
+}
+
+void voidFunc() {
+    int x;
+    x = 5;
+    if (x > 0) return;
+}
+
+// ---------- Class Declarations ----------
+class Point {
+    int x;
+    int y;
+
+    void setX(int nx) { x = nx; }
+    void setY(int ny) { y = ny; }
+    int getX() { return x; }
+    int getY() { return y; }
+}
+
+class Calculator {
+    int result;
+
+    int add(int a, int b) {
+        result = a + b;
+        return result;
+    }
+
+    int multiply(int a, int b) {
+        result = a * b;
+        return result;
+    }
+
+    int getResult() { return result; }
+}
+
+// ---------- Expression and Statement Tests ----------
+void testExpressions() {
+    int a;
+    int b;
+    double x;
+    bool cond;
+
+    a = 10;
+    b = 3;
+    x = 2.5;
+
+    cond = (a > b) && (x < 5.0);
+    a = a + b * x;
+    a = -a;
+    cond = !cond;
+
+    // function calls
+    b = square(a);
+    x = mixCalc(a, x, cond);
+
+    // array and member access
+    arr[0] = a;
+    arr[1] = arr[0] + 1;
+}
+
+// ---------- Control Flow ----------
+void testControlFlow() {
+    int i;
+    int sum;
+    i = 0;
+    sum = 0;
+
+    // if-else
+    if (i == 0) {
+        sum = 1;
+    } else {
+        sum = 2;
+    }
+
+    // while loop
+    while (i < 3) {
+        sum = sum + i;
+        i = i + 1;
+    }
+
+    // do-while
+    do {
+        i = i - 1;
+    } while (i > 0);
+
+    // for loop
+    for (i = 0; i < 5; i = i + 1) {
+        if (i == 2) break;
+        sum = sum + i;
+    }
+
+    return;
+}
+
+// ---------- Object Creation and Method Calls ----------
+void testObjects() {
+    Point p;
+    Calculator calc;
+    p = New Point();
+    calc = New Calculator();
+
+    p.setX(3);
+    p.setY(4);
+    calc.add(p.getX(), p.getY());
+    calc.multiply(calc.getResult(), 2);
+}
+
+// ---------- Statement Blocks ----------
+void testBlocks() {
+    {
+        int a;
+        a = 10;
+        {
+            int b;
+            b = a + 5;
+        }
+    }
+}
+
+// ---------- Main Function ----------
+void main() {
+    int val;
+    double ans;
+    bool ok;
+
+    val = 4;
+    ok = true;
+
+    testExpressions();
+    testControlFlow();
+    testObjects();
+    testBlocks();
+
+    ans = mixCalc(val, 2.5, ok);
+    return;
+}
+
