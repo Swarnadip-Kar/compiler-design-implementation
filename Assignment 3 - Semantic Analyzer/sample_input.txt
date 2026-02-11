@@ -1,0 +1,112 @@
+/* Global scalar variables */
+int g1;
+int g2;
+
+/* Global arrays (NewArray syntax from the grammar) */
+arr1 NewArray(10, int);
+arr2 NewArray(5, int);
+
+void main() {
+    /* All declarations before statements */
+    int a;
+    int b;
+    int c;
+    int i;
+    int j;
+    int k;
+    int flag;
+    int result;
+    int tmp;
+
+    /* Basic assignments and arithmetic */
+    a = 5;
+    b = 10;
+    c = -a;                 // unary minus
+    g1 = a + b * 3;         // precedence: * before +
+    g2 = g1 - 4;
+
+    /* Relational and equality operators */
+    flag = (a < b);
+    flag = (a <= b);
+    flag = (a > b);
+    flag = (a >= b);
+    flag = (a == b);
+    flag = (a != b);
+
+    /* Boolean expressions (no short-circuit) */
+    tmp = (a < b) && (g1 > g2);
+    flag = tmp || (a == b);
+    flag = !flag;
+
+    /* Array writes and reads */
+    arr1[0] = a + b;
+    arr1[1] = arr1[0] * 2;
+    i = 2;
+    arr1[i] = arr1[i - 1] + 1;
+    arr2[0] = g1;
+    arr2[1] = g2;
+
+    /* Simple if */
+    if (a < b) {
+        result = 1;
+    }
+
+    /* if-else, else binds to nearest if */
+    if (g1 > g2)
+        result = 2;
+    else
+        result = 3;
+
+    /* Nested if-else */
+    if (a < b) {
+        if (g1 > g2) {
+            result = 4;
+        } else {
+            result = 5;
+        }
+    }
+
+    /* while loop with body and update */
+    i = 0;
+    while (i < 5) {
+        arr1[i] = i * 2;
+        i = i + 1;
+    }
+
+    /* while loop with break */
+    j = 0;
+    while (j < 10) {
+        arr2[0] = j;
+        if (j == 3) {
+            break;
+        }
+        j = j + 1;
+    }
+
+    /* do-while loop */
+    k = 0;
+    do {
+        k = k + 1;
+    } while (k < 3);
+
+    /* for loop using all three expressions */
+    j = 0;
+    for (j = 0; j < 4; j = j + 1) {
+        arr2[j] = arr1[j] + j;
+    }
+
+    /* for loop with some empty ExprOpt parts */
+    for (; j < 5; j = j + 1) {
+        arr2[j] = arr1[j] - j;
+    }
+
+    /* Combined relational/boolean in condition */
+    if ((a < b) && (g1 >= g2) || (c != 0)) {
+        result = 10;
+    } else {
+        result = 20;
+    }
+
+    /* Final return from main */
+    return;
+}
